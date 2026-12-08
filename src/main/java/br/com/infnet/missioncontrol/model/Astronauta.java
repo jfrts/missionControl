@@ -1,9 +1,13 @@
 package br.com.infnet.missioncontrol.model;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.validator.constraints.UniqueElements;
 
 @Getter
 @Setter
@@ -17,13 +21,15 @@ public class Astronauta {
     @NotBlank(message = "País é obrigatório")
     private String pais;
 
-    @NotBlank(message = "Idade é obrigatória")
+    @NotNull(message = "Idade é obrigatória")
+    @Min(value = 18, message = "A idade mínima é de 18 anos")
     private Integer idade;
 
-    @NotBlank(message = "Anos de experiência é obrigatório")
+    @Positive(message = "O valor deve ser positivo")
+    @NotNull(message = "Anos de experiência é obrigatório")
     private Integer anosExperiencia;
 
-    @NotBlank(message = "Status é obrigatório")
+    @NotNull(message = "Status é obrigatório")
     private StatusAstronauta status;
 }
 
