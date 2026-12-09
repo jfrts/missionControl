@@ -6,7 +6,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -75,7 +74,7 @@ public class AstronautaController {
         if(existente == null) {
             return ResponseEntity
                     .status(HttpStatus.NOT_FOUND)
-                    .body(new ErrorResponse("Missao nao localizada"));
+                    .body(new ErrorResponse("Astronauta nao localizado"));
         }
         existente.setNome(entrada.getNome());
         existente.setPais(entrada.getPais());
